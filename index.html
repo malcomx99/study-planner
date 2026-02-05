@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>BRO Study Planner 💪</h1>
+      <p class="lead">Plan. Grind. Ace.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card fullwidth">
+      <h2>Calendar</h2>
+      <div id="calendar" class="calendar" aria-label="deadlines calendar"></div>
+      <h3 class="mt">Upcoming (30 days)</h3>
+      <ul id="upcoming" class="list"></ul>
+      <h3 class="mt">All Deadlines</h3>
+      <ul id="deadlines" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Add Hustle Task</h2>
+      <form id="addForm" onsubmit="event.preventDefault(); addTask();">
+        <label class="sr-only" for="desc">Description</label>
+        <input id="desc" placeholder="What will you study?" aria-label="Description">
+
+        <label class="sr-only" for="resource">Resource URL (optional)</label>
+        <input id="resource" placeholder="https://example.com (optional)" aria-label="Resource URL">
+
+        <label class="sr-only" for="date">Due date</label>
+        <input id="date" type="date" aria-label="Due date">
+
+        <label for="completed">Completion date (optional)</label>
+        <input id="completed" type="date" aria-label="Completion date">
+
+        <div class="form-row">
+          <button class="btn primary" type="submit">Add Task</button>
+          <button class="btn" type="button" onclick="clearTasks();">Clear</button>
+        </div>
+      </form>
+
+      <h3 class="mt">Hustle List</h3>
+      <ul id="tasks" class="list"></ul>
+      <div id="overdueAlert" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Focus Timer</h2>
+      <div class="timer-panel">
+        <label for="minutes">Minutes (15-40)</label>
+        <input type="number" id="minutes" value="25" min="15" max="40">
+        <div class="form-row">
+          <button class="btn primary" onclick="startTimer()">Start</button>
+          <button class="btn" onclick="stopTimer()">Stop</button>
+        </div>
+        <div id="timer" class="timer-display">25:00</div>
+      </div>
+
+      <hr>
+      <h3 class="mt">Goal & Progress</h3>
+      <label for="goalSelect">Target degree</label>
+      <select id="goalSelect">
+        <option value="40">Third class (40)</option>
+        <option value="50">2:2 (50)</option>
+        <option value="60">2:1 (60)</option>
+        <option value="70">First class (70)</option>
+      </select>
+      <div class="progress">
+        <div id="progressBar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <div id="progressInfo" class="muted">No marks entered yet</div>
+
+      <hr>
+      <h3 class="mt">Module Marks</h3>
+      <div id="marksContainer"></div>
+      <div class="form-row mt">
+        <button class="btn primary" onclick="saveMarks()">Save Marks</button>
+        <button class="btn" onclick="clearMarks()">Clear Marks</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
